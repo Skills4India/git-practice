@@ -5,4 +5,5 @@ check() {
   echo "ok $1"
 }
 check 17 "not eligible"
+check 18 "eligible"
 check 19 "eligible"
