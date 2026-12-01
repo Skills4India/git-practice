@@ -4,5 +4,6 @@ check() {
   [ "$got" = "$2" ] || { echo "FAIL $1"; exit 1; }
   echo "ok $1"
 }
-check 20 "not eligible"
-check 22 "eligible"
+check 17 "not eligible"
+check 18 "eligible"
+check 19 "eligible"

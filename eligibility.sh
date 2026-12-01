@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-if [ "$1" -ge 21 ]; then
+if [ "$1" -ge 18 ]; then
   echo eligible
 else
   echo not eligible
