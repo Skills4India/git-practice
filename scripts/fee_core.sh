@@ -1,1 +1,1 @@
-echo $(( seats * (100 + 20) ))
+echo $(( seats * 100 + 20 ))
