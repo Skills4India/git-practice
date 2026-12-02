@@ -7,3 +7,5 @@
 The tool is built by joining two files, in this order:
 1. scripts/fee_cli_header.sh
 2. scripts/fee_core.sh
+
+Examples: 1 seat costs 120, 2 seats cost 220, 3 seats cost 320.
