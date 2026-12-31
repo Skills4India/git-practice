@@ -1,7 +1,8 @@
-name: Fee check
+name: Fee check (path filter)
 on:
   pull_request:
-    branches: [fee-rules]
+    branches: [fee-filter-lab]
+    paths: ['src/**']
 permissions:
   contents: read
 jobs:
