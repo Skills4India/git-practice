@@ -17,6 +17,6 @@ jobs:
       - name: Show the pull request title as data
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
-        run: printf 'Title: %s\n' "$PR_TITLE"
+        run: printf 'Title is %s\n' "$PR_TITLE"
       - name: Check the fee
         run: grep -x "fee=100" fee.txt
