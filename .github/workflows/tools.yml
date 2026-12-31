@@ -30,3 +30,8 @@ jobs:
             session.log
             out/
           retention-days: 14
+  unlocked:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Print the fee note without a lockfile
+        uses: Skills4India/git-practice/.github/actions/fee-note@fee-note-v1
