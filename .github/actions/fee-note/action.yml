@@ -4,4 +4,4 @@ runs:
   using: composite
   steps:
     - shell: bash
-      run: echo "Fee note A - the registration fee is 100"
+      run: echo "Fee note B - the registration fee is 120"
