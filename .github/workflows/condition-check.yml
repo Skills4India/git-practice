@@ -1,0 +1,20 @@
+name: Discount check
+
+on:
+  push:
+    branches: [condition-lab]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  discount-check:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the repository files
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Run the discount check
+        shell: bash
+        run: bash scripts/check_discount.sh
