@@ -1,0 +1,23 @@
+name: Compare two other failures
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  letter-case:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Ask for Verify.sh with a capital V
+        run: bash checks/Verify.sh
+  denied-write:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Try to create a label with a read-only token
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/labels" -f name=practice-denied
