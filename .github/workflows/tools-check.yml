@@ -1,0 +1,27 @@
+name: Tools check
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  tools-check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        tool: [bash, git]
+        exclude:
+          - {os: windows-latest, tool: git}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - name: Show the tool version
+        shell: bash
+        env:
+          TOOL: ${{ matrix.tool }}
+        run: |
+          "$TOOL" --version > version.txt
+          head -n 1 version.txt
