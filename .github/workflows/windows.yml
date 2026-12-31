@@ -1,0 +1,26 @@
+name: Run the lessons in Git Bash
+on:
+  push:
+    branches: [windows-git-bash]
+permissions:
+  contents: read
+jobs:
+  git-bash:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Environment
+        run: git --version; uname -a; bash --version | head -n 1; echo "MSYSTEM=$MSYSTEM"; git config --show-origin core.autocrlf || true
+      - name: Local credentials lesson
+        run: bash demo.sh "$PWD/Secret_Hygiene_Setup.txt"
+      - name: Discount check lesson
+        run: |
+          set +e
+          bash checks/verify.sh; echo "[exit $?]"
+          bash checks/Verify.sh; echo "[exit $?]"
+          cd checks
+          bash checks/verify.sh; echo "[exit $?]"
+          bash verify.sh; echo "[exit $?]"
