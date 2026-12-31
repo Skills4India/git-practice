@@ -18,7 +18,7 @@ jobs:
           - {os: windows-latest, discount: 20}
         include:
           - {discount: 10, expected: 90}
-          - {os: ubuntu-latest, discount: 20, expected: 79}
+          - {os: ubuntu-latest, discount: 20, expected: 80}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 5
     steps:
