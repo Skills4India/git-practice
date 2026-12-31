@@ -1,0 +1,22 @@
+name: Discount check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci-diagnosis:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Show the runner state
+        run: |
+          pwd
+          git rev-parse HEAD
+          bash --version | head -n 1
+      - name: Run the discount check
+        working-directory: checks
+        run: bash verify.sh
