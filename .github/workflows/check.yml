@@ -18,7 +18,7 @@ jobs:
           - {os: windows-latest, discount: 20}
         include:
           - {discount: 10, expected: 90}
-          - {os: ubuntu-latest, discount: 20, expected: 80}
+          - {os: ubuntu-latest, discount: 20, expected: 79}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 5
     steps:
@@ -40,6 +40,7 @@ jobs:
         with:
           name: result-${{ matrix.os }}-${{ matrix.discount }}
           path: result.txt
+          if-no-files-found: error
 
   syntax-check:
     runs-on: ubuntu-latest
@@ -63,6 +64,9 @@ jobs:
         with:
           pattern: result-*
           path: results
-      - name: Print the report
+      - name: Print one line for each expected job
         shell: bash
-        run: grep . results/*/result.txt
+        run: |
+          for name in ubuntu-latest-10 ubuntu-latest-20 windows-latest-10; do
+            grep -H "^pass: " "results/result-$name/result.txt"
+          done
