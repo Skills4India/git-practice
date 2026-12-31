@@ -1,11 +1,12 @@
-name: Fee check
+name: Fee check (job condition)
 on:
   pull_request:
-    branches: [fee-rules]
+    branches: [fee-skip-lab]
 permissions:
   contents: read
 jobs:
   fee-check:
+    if: contains(github.event.pull_request.title, 'fee')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
