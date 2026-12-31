@@ -3,7 +3,7 @@ price=100
 discount=20
 expected=80
 
-actual=$((price - discount + 1))
+actual=$((price - discount))
 
 if [ "$actual" -ne "$expected" ]; then
   printf "expected=%s actual=%s\n" "$expected" "$actual"
