@@ -1,0 +1,22 @@
+name: Input check
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  input-check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - name: Get the repository files
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Try valid and invalid inputs
+        shell: bash
+        run: bash scripts/input_cases.sh
