@@ -1,0 +1,24 @@
+name: Line ending check
+on:
+  push:
+permissions:
+  contents: read
+jobs:
+  line-ending-check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - name: Get the repository files
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Show the line endings
+        shell: bash
+        run: |
+          git config --get core.autocrlf || echo "core.autocrlf not set"
+          git ls-files --eol scripts/check_discount.sh
+      - name: Run one discount case
+        shell: bash
+        run: bash scripts/check_discount.sh 10 90
