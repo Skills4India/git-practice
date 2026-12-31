@@ -1,0 +1,22 @@
+name: Read back the release evidence
+on:
+  push:
+    branches: [actions-trust-tools]
+    paths: ['.github/workflows/readback.yml']
+permissions:
+  actions: read
+jobs:
+  readback:
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - run: |
+          for id in 52900977929 52901237250; do
+            gh run download "$id" --name release-evidence --dir "run-$id"
+            echo "== run $id"
+            cat "run-$id/release-evidence.txt"
+            sha256sum "run-$id/release-evidence.txt"
+          done
+          gh run download 52901197842 --name release-evidence --dir none; echo "failed run download exit $?"
