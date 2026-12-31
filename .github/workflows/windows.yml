@@ -15,7 +15,7 @@ jobs:
       - name: Environment
         run: git --version; uname -a; bash --version | head -n 1; echo "MSYSTEM=$MSYSTEM"; git config --show-origin core.autocrlf || true
       - name: Local credentials lesson
-        run: bash demo.sh "$PWD/Secret_Hygiene_Setup.txt"
+        run: bash demo.sh "$PWD/Secret_Hygiene_Setup.txt"; echo "=== case 1"; bash case1.sh; echo "=== end case 1"
       - name: Discount check lesson
         run: |
           set +e
