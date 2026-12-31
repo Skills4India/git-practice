@@ -1,0 +1,22 @@
+name: Docs check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  docs-lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check the guide title
+        run: grep -x "# Registration fee guide" docs/README.md
+  optional-report:
+    if: contains(github.event.pull_request.labels.*.name, 'report')
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Print a short report
+        run: echo "Report requested"

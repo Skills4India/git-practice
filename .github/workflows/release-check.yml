@@ -1,0 +1,33 @@
+name: Release check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  release-verification:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check the fee
+        run: bash checks/verify.sh
+      - name: Write the release evidence
+        env:
+          CANDIDATE: ${{ github.event.pull_request.head.sha }}
+        run: |
+          {
+            echo "candidate=$CANDIDATE"
+            echo "checked_out=$(git rev-parse HEAD)"
+            echo "fee=$(cat app/fee.txt)"
+            echo "result=passed"
+          } > release-evidence.txt
+          cat release-evidence.txt
+      - name: Keep the release evidence
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-evidence
+          path: release-evidence.txt
+          retention-days: 30
