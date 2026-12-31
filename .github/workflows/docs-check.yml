@@ -1,0 +1,21 @@
+name: Discount check
+
+on:
+  push:
+    branches: [docs-lab]
+  pull_request:
+    paths:
+      - 'scripts/**'
+
+permissions:
+  contents: read
+
+jobs:
+  discount-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the repository files
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Run the discount check
+        shell: bash
+        run: bash scripts/check_discount.sh
