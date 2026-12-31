@@ -1,0 +1,30 @@
+name: Cache check
+on:
+  push:
+permissions:
+  contents: read
+jobs:
+  cache-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Get the repository files
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Restore the saved copy
+        id: saved
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: saved_copy
+          key: ${{ runner.os }}-rates-${{ hashFiles('rates.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-rates-
+      - name: Compare the copy with the file
+        shell: bash
+        env:
+          HIT: ${{ steps.saved.outputs.cache-hit }}
+        run: |
+          echo "exact match: $HIT"
+          echo "repository file: $(cat rates.txt)"
+          echo "restored copy: $(cat saved_copy/rates.txt 2>/dev/null || echo none)"
+          mkdir -p saved_copy
+          cp rates.txt saved_copy/rates.txt
