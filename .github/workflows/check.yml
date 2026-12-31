@@ -1,0 +1,22 @@
+name: Audit check
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-check:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7.0.1
+      - name: Print the fee note
+        uses: Skills4India/git-practice/.github/actions/fee-note@fee-note-v1
+      - name: Show the pull request title as data
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: printf 'Title is %s\n' "$PR_TITLE"
+      - name: Check the fee
+        run: grep -x "fee=100" fee.txt
